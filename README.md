@@ -113,7 +113,7 @@ O banco implementa integridade referencial com as seguintes políticas:
 
 ### Pré-requisitos
 
-- MySQL 5.7+ ou MariaDB 10.2+
+- PostgreSQL 9.5+ instalado
 - Acesso a um servidor de banco de dados com privilégios de criação de banco de dados e tabelas
 
 ### Passos para Execução
@@ -122,7 +122,7 @@ O banco implementa integridade referencial com as seguintes políticas:
 
 ```sql
 CREATE DATABASE clinica_veterinaria;
-USE clinica_veterinaria;
+\c clinica_veterinaria
 ```
 
 #### 2. Executar o Script de Criação
@@ -130,13 +130,13 @@ USE clinica_veterinaria;
 Execute o script que cria todas as tabelas, chaves estrangeiras e índices:
 
 ```bash
-mysql -u seu_usuario -p clinica_veterinaria < 01_criacao_banco.sql
+psql -U seu_usuario -d clinica_veterinaria -f 01_criacao_banco.sql
 ```
 
-Ou através do cliente MySQL:
+Ou através do cliente psql:
 
 ```sql
-SOURCE 01_criacao_banco.sql;
+\i 01_criacao_banco.sql
 ```
 
 #### 3. Popular o Banco de Dados
@@ -144,13 +144,13 @@ SOURCE 01_criacao_banco.sql;
 Execute o script de povoamento com dados de exemplo:
 
 ```bash
-mysql -u seu_usuario -p clinica_veterinaria < 02_povoamento.sql
+psql -U seu_usuario -d clinica_veterinaria -f 02_povoamento.sql
 ```
 
-Ou através do cliente MySQL:
+Ou através do cliente psql:
 
 ```sql
-SOURCE 02_povoamento.sql;
+\i 02_povoamento.sql
 ```
 
 #### 4. Executar Consultas
@@ -158,10 +158,10 @@ SOURCE 02_povoamento.sql;
 As consultas podem ser executadas individualmente ou em lote:
 
 ```bash
-mysql -u seu_usuario -p clinica_veterinaria < 03_consultas.sql
+psql -U seu_usuario -d clinica_veterinaria -f 03_consultas.sql
 ```
 
-Ou execute cada consulta individualmente através de um cliente MySQL.
+Ou execute cada consulta individualmente através do cliente psql.
 
 ## Consultas SQL Implementadas
 
@@ -328,7 +328,7 @@ trabalho-final/
 
 ## Tecnologias Utilizadas
 
-- **SGBD:** MySQL / MariaDB
+- **SGBD:** PostgreSQL 9.5+
 - **Linguagem:** SQL (DDL e DML)
 - **Modelagem:** Modelo Relacional
 
@@ -336,7 +336,7 @@ trabalho-final/
 
 1. **Dados de Teste:** Os dados inseridos são fictícios e foram criados apenas para demonstração do sistema.
 
-2. **Compatibilidade:** Os scripts foram testados em MySQL 5.7+ e MariaDB 10.2+. Para outros SGBDs, podem ser necessários ajustes de sintaxe.
+2. **Compatibilidade:** Os scripts foram desenvolvidos para PostgreSQL 9.5+. Utilizam funções específicas do PostgreSQL como `STRING_AGG()`, `TO_CHAR()`, `CURRENT_DATE` e `INTERVAL`. Para outros SGBDs, serão necessários ajustes de sintaxe.
 
 3. **Performance:** Os índices criados otimizam as consultas mais frequentes. Para ambientes de produção, considere análise adicional de performance.
 
