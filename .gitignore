@@ -1,0 +1,19 @@
+# Arquivos de configuração do banco de dados
+*.log
+*.sql~
+
+# Arquivos temporários
+*.tmp
+*.bak
+*~
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos do IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
