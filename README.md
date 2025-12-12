@@ -344,7 +344,8 @@ trabalho-final/
 
 ## Autores
 
-[Adicione os nomes dos integrantes do grupo]
+- Francisco Davy Silva Ferreira
+- Kauan Moreira Petro
 
 ## Licença
 
